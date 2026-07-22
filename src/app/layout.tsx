@@ -5,6 +5,7 @@ import AppProviders from "@/components/providers/AppProviders";
 import { siteConfig } from "@/config/site";
 
 import "./globals.css";
+import Navbar from "@/components/layout/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -91,8 +92,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <AppProviders>{children}</AppProviders>
-      </body>
+        <AppProviders>
+          <Navbar />
+          {children}
+        </AppProviders>      </body>
     </html>
   );
 }

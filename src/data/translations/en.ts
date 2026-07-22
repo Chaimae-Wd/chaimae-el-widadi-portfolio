@@ -11,6 +11,13 @@ export const en = {
         contact: "Contact",
     },
 
+    navbar: {
+        contactButton: "Let’s work together",
+        openMenu: "Open menu",
+        closeMenu: "Close menu",
+        menuTitle: "Navigation",
+    },
+
     hero: {
         eyebrow: "Open to new opportunities",
         greeting: "Hello, I’m",

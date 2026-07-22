@@ -3,8 +3,6 @@
 import { ArrowRight, Database, Network, ServerCog } from "lucide-react";
 
 import Container from "@/components/common/Container";
-import LanguageToggle from "@/components/controls/LanguageToggle";
-import ThemeToggle from "@/components/controls/ThemeToggle";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations } from "@/data/translations";
 
@@ -41,35 +39,13 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen overflow-hidden">
-      <Container className="py-8 sm:py-12">
-        <header className="flex items-center justify-between gap-4">
-          <a
-            href="#"
-            className="group inline-flex items-center gap-3"
-            aria-label="Accueil — Chaimae El Widadi"
-          >
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-primary/25 bg-primary/10 font-mono text-sm font-bold text-primary shadow-lg shadow-primary/10">
-              CE
-            </span>
+      <Container>
 
-            <span className="hidden sm:block">
-              <span className="block text-sm font-semibold text-foreground">
-                Chaimae El Widadi
-              </span>
 
-              <span className="block text-xs text-muted-foreground">
-                Information Systems & Data
-              </span>
-            </span>
-          </a>
-
-          <div className="flex items-center gap-2">
-            <LanguageToggle />
-            <ThemeToggle />
-          </div>
-        </header>
-
-        <section className="flex min-h-[calc(100vh-9rem)] items-center py-20">
+        <section
+          id="home"
+          className="flex min-h-screen scroll-mt-24 items-center py-28 sm:py-32"
+        >
           <div className="grid w-full items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
               <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-success/20 bg-success/10 px-4 py-2 text-sm font-medium text-success">
@@ -184,6 +160,96 @@ export default function Home() {
           </div>
         </section>
       </Container>
+
+      <section
+        id="about"
+        className="min-h-[70vh] scroll-mt-24 border-t border-border py-28"
+      >
+        <Container>
+          <p className="font-mono text-sm uppercase tracking-[0.2em] text-primary">
+            {content.navigation.about}
+          </p>
+
+          <h2 className="mt-4 text-4xl font-bold text-foreground">
+            {content.sections.about.title}
+          </h2>
+        </Container>
+      </section>
+
+      <section
+        id="expertise"
+        className="min-h-[70vh] scroll-mt-24 border-t border-border py-28"
+      >
+        <Container>
+          <p className="font-mono text-sm uppercase tracking-[0.2em] text-primary">
+            {content.navigation.expertise}
+          </p>
+
+          <h2 className="mt-4 text-4xl font-bold text-foreground">
+            {content.sections.expertise.title}
+          </h2>
+        </Container>
+      </section>
+
+      <section
+        id="projects"
+        className="min-h-[70vh] scroll-mt-24 border-t border-border py-28"
+      >
+        <Container>
+          <p className="font-mono text-sm uppercase tracking-[0.2em] text-primary">
+            {content.navigation.projects}
+          </p>
+
+          <h2 className="mt-4 text-4xl font-bold text-foreground">
+            {content.sections.projects.title}
+          </h2>
+        </Container>
+      </section>
+
+      <section
+        id="experience"
+        className="min-h-[70vh] scroll-mt-24 border-t border-border py-28"
+      >
+        <Container>
+          <p className="font-mono text-sm uppercase tracking-[0.2em] text-primary">
+            {content.navigation.experience}
+          </p>
+
+          <h2 className="mt-4 text-4xl font-bold text-foreground">
+            {content.sections.experience.title}
+          </h2>
+        </Container>
+      </section>
+
+      <section
+        id="certifications"
+        className="min-h-[70vh] scroll-mt-24 border-t border-border py-28"
+      >
+        <Container>
+          <p className="font-mono text-sm uppercase tracking-[0.2em] text-primary">
+            {content.navigation.certifications}
+          </p>
+
+          <h2 className="mt-4 text-4xl font-bold text-foreground">
+            {content.sections.certifications.title}
+          </h2>
+        </Container>
+      </section>
+
+      <section
+        id="contact"
+        className="min-h-[70vh] scroll-mt-24 border-t border-border py-28"
+      >
+        <Container>
+          <p className="font-mono text-sm uppercase tracking-[0.2em] text-primary">
+            {content.navigation.contact}
+          </p>
+
+          <h2 className="mt-4 text-4xl font-bold text-foreground">
+            {content.sections.contact.title}
+          </h2>
+        </Container>
+      </section>
     </main>
   );
 }
