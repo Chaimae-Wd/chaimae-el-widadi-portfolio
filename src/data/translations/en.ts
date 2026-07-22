@@ -19,17 +19,51 @@ export const en = {
     },
 
     hero: {
-        eyebrow: "Open to new opportunities",
+        eyebrow: "Open to internships and engineering opportunities",
         greeting: "Hello, I’m",
         name: "Chaimae El Widadi",
         title: "Information Systems Engineering Student",
         specialties:
             "Data Engineering • Cloud • Big Data • Artificial Intelligence",
+
         description:
             "I design modern information systems and data platforms that transform complex data into reliable, scalable and decision-ready solutions.",
+
         projectsButton: "Explore my projects",
         resumeButton: "Download my resume",
         contactButton: "Contact me",
+
+        scrollLabel: "Discover my profile",
+
+        profileLabel: "Engineering profile",
+        architectureTitle: "Modern Data Architecture",
+        architectureDescription:
+            "From data ingestion to storage, processing and analytics.",
+
+        pipeline: {
+            sources: "Sources",
+            ingestion: "Ingestion",
+            processing: "Processing",
+            storage: "Lakehouse",
+            analytics: "Analytics",
+        },
+
+        stats: {
+            projects: {
+                value: "6+",
+                label: "Technical projects",
+            },
+
+            domains: {
+                value: "5",
+                label: "Areas of expertise",
+            },
+
+            featured: {
+                value: "01",
+                label: "Industrial Lakehouse",
+            },
+        },
     },
 
     sections: {

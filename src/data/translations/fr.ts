@@ -19,17 +19,51 @@ export const fr = {
     },
 
     hero: {
-        eyebrow: "Disponible pour de nouvelles opportunités",
+        eyebrow: "Ouverte aux stages et opportunités en ingénierie",
         greeting: "Bonjour, je suis",
         name: "Chaimae El Widadi",
         title: "Étudiante ingénieure en systèmes d’information",
         specialties:
             "Data Engineering • Cloud • Big Data • Intelligence artificielle",
+
         description:
             "Je conçois des systèmes d’information modernes et des plateformes de données capables de transformer des données complexes en solutions fiables, évolutives et utiles à la prise de décision.",
+
         projectsButton: "Découvrir mes projets",
         resumeButton: "Télécharger mon CV",
         contactButton: "Me contacter",
+
+        scrollLabel: "Découvrir mon profil",
+
+        profileLabel: "Profil d’ingénierie",
+        architectureTitle: "Architecture Data moderne",
+        architectureDescription:
+            "De l’ingestion des données jusqu’à leur exploitation analytique.",
+
+        pipeline: {
+            sources: "Sources",
+            ingestion: "Ingestion",
+            processing: "Traitement",
+            storage: "Lakehouse",
+            analytics: "Analyse",
+        },
+
+        stats: {
+            projects: {
+                value: "6+",
+                label: "Projets techniques",
+            },
+
+            domains: {
+                value: "5",
+                label: "Domaines d’expertise",
+            },
+
+            featured: {
+                value: "01",
+                label: "Lakehouse industriel",
+            },
+        },
     },
 
     sections: {
