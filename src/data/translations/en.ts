@@ -68,8 +68,68 @@ export const en = {
 
     sections: {
         about: {
-            eyebrow: "About",
-            title: "Building high-value digital solutions",
+            eyebrow: "About me",
+            title: "At the intersection of information systems, data and innovation",
+            introduction:
+                "I am an engineering student at ENSA Khouribga in Information Systems Management and Governance, with a strong focus on Data Engineering, Cloud Computing and Big Data architectures.",
+
+            description:
+                "My goal is to design solutions that collect, process, structure and transform data into useful business value. I pay particular attention to data quality, architecture reliability and the understanding of functional requirements.",
+
+            vision:
+                "I am progressively building a profile that connects the business vision of information systems with the technical expertise required to develop modern data platforms.",
+
+            profileCard: {
+                label: "Profile",
+                title: "Future Data & Information Systems Engineer",
+                educationLabel: "Education",
+                educationValue: "MGSI Engineering Cycle",
+                schoolLabel: "School",
+                schoolValue: "ENSA Khouribga",
+                locationLabel: "Location",
+                locationValue: "Morocco",
+                focusLabel: "Focus",
+                focusValue: "Data Engineering",
+            },
+
+            valuesTitle: "How I work",
+
+            values: {
+                learning: {
+                    title: "Continuous learning",
+                    description:
+                        "I continuously develop my technical skills through practical projects, certifications and technology monitoring.",
+                },
+
+                engineering: {
+                    title: "Engineering mindset",
+                    description:
+                        "I structure my projects into phases, document technical decisions and seek maintainable solutions.",
+                },
+
+                business: {
+                    title: "Business perspective",
+                    description:
+                        "I see technology not as an end in itself, but as a way to solve problems and create meaningful value.",
+                },
+            },
+
+            interestsTitle: "Areas of interest",
+
+            interests: [
+                "Data Engineering",
+                "Information Systems",
+                "Cloud Computing",
+                "Big Data",
+                "Artificial Intelligence",
+                "Data Governance",
+                "Business Intelligence",
+                "Digital Transformation",
+            ],
+
+            objectiveLabel: "Professional objective",
+            objective:
+                "Grow into a Data Engineer role capable of designing modern, reliable and scalable architectures while understanding business needs and information systems governance.",
         },
 
         expertise: {

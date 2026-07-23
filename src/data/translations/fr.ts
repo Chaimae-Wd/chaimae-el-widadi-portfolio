@@ -68,8 +68,68 @@ export const fr = {
 
     sections: {
         about: {
-            eyebrow: "À propos",
-            title: "Construire des solutions numériques à forte valeur",
+            eyebrow: "À propos de moi",
+            title: "Entre systèmes d’information, données et innovation",
+            introduction:
+                "Je suis étudiante ingénieure à l’ENSA Khouribga en Management et Gouvernance des Systèmes d’Information, avec une orientation affirmée vers le Data Engineering, le Cloud et les architectures Big Data.",
+
+            description:
+                "Mon objectif est de concevoir des solutions capables de collecter, traiter, structurer et valoriser les données afin de répondre à des besoins métiers réels. J’accorde une attention particulière à la qualité des données, à la fiabilité des architectures et à la compréhension du contexte fonctionnel.",
+
+            vision:
+                "Je construis progressivement un profil qui relie la vision métier des systèmes d’information à l’expertise technique nécessaire pour développer des plateformes de données modernes.",
+
+            profileCard: {
+                label: "Profil",
+                title: "Future ingénieure Data & Systèmes d’information",
+                educationLabel: "Formation",
+                educationValue: "Cycle ingénieur MGSI",
+                schoolLabel: "École",
+                schoolValue: "ENSA Khouribga",
+                locationLabel: "Localisation",
+                locationValue: "Maroc",
+                focusLabel: "Orientation",
+                focusValue: "Data Engineering",
+            },
+
+            valuesTitle: "Ma manière de travailler",
+
+            values: {
+                learning: {
+                    title: "Apprentissage continu",
+                    description:
+                        "J’approfondis régulièrement mes compétences techniques à travers des projets concrets, des certifications et de la veille.",
+                },
+
+                engineering: {
+                    title: "Approche d’ingénierie",
+                    description:
+                        "Je structure mes projets par phases, documente les décisions techniques et cherche des solutions maintenables.",
+                },
+
+                business: {
+                    title: "Vision métier",
+                    description:
+                        "Je ne considère pas la technologie comme une finalité, mais comme un moyen de résoudre un problème et de créer de la valeur.",
+                },
+            },
+
+            interestsTitle: "Domaines qui m’intéressent",
+
+            interests: [
+                "Data Engineering",
+                "Systèmes d’information",
+                "Cloud Computing",
+                "Big Data",
+                "Intelligence artificielle",
+                "Gouvernance des données",
+                "Business Intelligence",
+                "Transformation numérique",
+            ],
+
+            objectiveLabel: "Objectif professionnel",
+            objective:
+                "Évoluer vers un rôle de Data Engineer capable de concevoir des architectures modernes, fiables et évolutives, tout en comprenant les enjeux métiers et la gouvernance des systèmes d’information.",
         },
 
         expertise: {

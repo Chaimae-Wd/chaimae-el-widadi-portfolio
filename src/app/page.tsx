@@ -1,5 +1,6 @@
 "use client";
 
+import About from "@/components/sections/About";
 import Container from "@/components/common/Container";
 import Hero from "@/components/sections/Hero";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -13,20 +14,7 @@ export default function Home() {
     <main className="relative min-h-screen overflow-hidden">
       <Hero />
 
-      <section
-        id="about"
-        className="min-h-[70vh] scroll-mt-24 border-t border-border py-28"
-      >
-        <Container>
-          <p className="font-mono text-sm uppercase tracking-[0.2em] text-primary">
-            {content.navigation.about}
-          </p>
-
-          <h2 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            {content.sections.about.title}
-          </h2>
-        </Container>
-      </section>
+      <About />
 
       <section
         id="expertise"
