@@ -2,6 +2,7 @@
 
 import About from "@/components/sections/About";
 import Container from "@/components/common/Container";
+import Expertise from "@/components/sections/Expertise";
 import Hero from "@/components/sections/Hero";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations } from "@/data/translations";
@@ -16,20 +17,7 @@ export default function Home() {
 
       <About />
 
-      <section
-        id="expertise"
-        className="min-h-[70vh] scroll-mt-24 border-t border-border py-28"
-      >
-        <Container>
-          <p className="font-mono text-sm uppercase tracking-[0.2em] text-primary">
-            {content.navigation.expertise}
-          </p>
-
-          <h2 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            {content.sections.expertise.title}
-          </h2>
-        </Container>
-      </section>
+      <Expertise />
 
       <section
         id="projects"

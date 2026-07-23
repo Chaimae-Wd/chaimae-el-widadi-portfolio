@@ -133,8 +133,135 @@ export const fr = {
         },
 
         expertise: {
-            eyebrow: "Domaines d’expertise",
-            title: "Des compétences orientées ingénierie et données",
+            eyebrow: "Expertise technique",
+            title: "Une stack orientée systèmes d’information et ingénierie des données",
+
+            introduction:
+                "Je développe des compétences complémentaires autour de la conception des systèmes d’information, de l’ingestion des données, du traitement distribué, du Cloud et de la valorisation analytique.",
+
+            stackLabel: "Stack technique",
+            stackTitle: "Des technologies organisées autour du cycle de vie des données",
+
+            categories: {
+                dataEngineering: {
+                    title: "Data Engineering",
+                    description:
+                        "Conception de pipelines batch et streaming, transformation des données et mise en place d’architectures fiables.",
+                    skills: [
+                        "Pipelines ETL / ELT",
+                        "Traitement batch",
+                        "Traitement temps réel",
+                        "Modélisation des données",
+                        "Qualité des données",
+                        "Architecture Lakehouse",
+                    ],
+                },
+
+                informationSystems: {
+                    title: "Systèmes d’information",
+                    description:
+                        "Compréhension des besoins métiers, gouvernance, modélisation et conception de solutions numériques cohérentes.",
+                    skills: [
+                        "Analyse des besoins",
+                        "Gouvernance des SI",
+                        "Transformation numérique",
+                        "Modélisation UML",
+                        "Gestion de projet",
+                        "Alignement métier et technologie",
+                    ],
+                },
+
+                cloudBigData: {
+                    title: "Cloud & Big Data",
+                    description:
+                        "Conception d’environnements distribués, évolutifs et adaptés au traitement de volumes importants.",
+                    skills: [
+                        "Microsoft Azure",
+                        "Apache Spark",
+                        "Apache Kafka",
+                        "Apache Airflow",
+                        "Docker",
+                        "Architectures distribuées",
+                    ],
+                },
+
+                analyticsAI: {
+                    title: "Analyse de données & IA",
+                    description:
+                        "Exploration, préparation, visualisation et exploitation des données pour soutenir la prise de décision.",
+                    skills: [
+                        "Python analytique",
+                        "Pandas et NumPy",
+                        "Visualisation de données",
+                        "Power BI",
+                        "Machine Learning",
+                        "Intelligence artificielle",
+                    ],
+                },
+
+                development: {
+                    title: "Développement & bases de données",
+                    description:
+                        "Développement de solutions structurées et gestion de données relationnelles avec de bonnes pratiques d’ingénierie.",
+                    skills: [
+                        "Python",
+                        "SQL",
+                        "TypeScript",
+                        "Next.js",
+                        "PostgreSQL",
+                        "Git et GitHub",
+                    ],
+                },
+            },
+
+            technologiesTitle: "Technologies et outils",
+
+            technologyGroups: {
+                languages: "Langages",
+                data: "Data & Big Data",
+                cloud: "Cloud & DevOps",
+                databases: "Bases de données",
+                analytics: "Analyse & BI",
+                engineering: "Ingénierie logicielle",
+            },
+
+            levels: {
+                practice: "Utilisé en projet",
+                learning: "En développement",
+                foundation: "Fondamentaux maîtrisés",
+            },
+
+            workflowTitle: "Mon approche Data Engineering",
+
+            workflow: {
+                collect: {
+                    title: "Collecter",
+                    description:
+                        "Connecter les sources de données structurées, semi-structurées et temps réel.",
+                },
+
+                process: {
+                    title: "Traiter",
+                    description:
+                        "Nettoyer, transformer et contrôler les données avec des pipelines reproductibles.",
+                },
+
+                store: {
+                    title: "Stocker",
+                    description:
+                        "Organiser les données dans des architectures relationnelles ou Lakehouse.",
+                },
+
+                analyze: {
+                    title: "Valoriser",
+                    description:
+                        "Créer des modèles analytiques, des indicateurs et des visualisations utiles.",
+                },
+            },
+
+            learningLabel: "Progression continue",
+            learningText:
+                "Ma stack évolue à travers des projets concrets, la documentation technique, des certifications et l’expérimentation de nouvelles architectures.",
         },
 
         projects: {
