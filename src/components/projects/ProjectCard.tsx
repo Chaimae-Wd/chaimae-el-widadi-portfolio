@@ -6,7 +6,11 @@ import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { motion } from "framer-motion";
 
-import type { Project } from "@/data/projects";
+import {
+    projectCategoryLabels,
+    type Project,
+} from "@/data/projects";
+
 import { useLanguage } from "@/contexts/LanguageContext";
 
 type ProjectCardProps = {
@@ -49,7 +53,7 @@ export default function ProjectCard({
 
             <div className="p-6 sm:p-7">
                 <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">
-                    {project.category.replaceAll("-", " ")}
+                    {projectCategoryLabels[project.category][locale]}
                 </p>
 
                 <h3 className="mt-3 text-xl font-semibold text-foreground sm:text-2xl">

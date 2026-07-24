@@ -82,8 +82,7 @@ export const projects: Project[] = [
         ],
 
         cover: "/projects/lakehouse/cover.png",
-        github: "https://github.com/Chaimae-Wd",
-        demo: "#",
+        github: "LIEN_DIRECT_DU_DEPOT_LAKEHOUSE",
     },
 
     {
@@ -167,8 +166,8 @@ export const projects: Project[] = [
         ],
 
         cover: "/projects/recyclean/cover.png",
-        github: "https://github.com/Chaimae-Wd",
-        demo: "#",
+        github: "LIEN_DIRECT_DU_DEPOT_RECYCLEAN",
+        demo: "LIEN_DIRECT_DE_LA_DEMO",
     },
 
     {
@@ -282,3 +281,41 @@ export const projects: Project[] = [
 export function getProjectBySlug(slug: string) {
     return projects.find((project) => project.slug === slug);
 }
+
+export const projectCategoryLabels: Record<
+    ProjectCategory,
+    {
+        fr: string;
+        en: string;
+    }
+> = {
+    "data-engineering": {
+        fr: "Data Engineering",
+        en: "Data Engineering",
+    },
+
+    "information-systems": {
+        fr: "Systèmes d’information",
+        en: "Information Systems",
+    },
+
+    "business-intelligence": {
+        fr: "Business Intelligence",
+        en: "Business Intelligence",
+    },
+
+    "web-development": {
+        fr: "Développement web",
+        en: "Web Development",
+    },
+
+    "artificial-intelligence": {
+        fr: "Intelligence artificielle",
+        en: "Artificial Intelligence",
+    },
+
+    "software-engineering": {
+        fr: "Ingénierie logicielle",
+        en: "Software Engineering",
+    },
+};

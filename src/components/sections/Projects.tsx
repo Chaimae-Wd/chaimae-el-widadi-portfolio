@@ -1,14 +1,22 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
+import { useMemo, useState } from "react";
+
 import Container from "@/components/common/Container";
 import FeaturedProject from "@/components/projects/FeaturedProject";
 import ProjectCard from "@/components/projects/ProjectCard";
+import ProjectFilters, {
+    type ProjectFilter,
+} from "@/components/projects/ProjectFilters";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { projects } from "@/data/projects";
 
 export default function Projects() {
     const { locale } = useLanguage();
+    const [activeFilter, setActiveFilter] =
+        useState<ProjectFilter>("all");
 
     const featuredProject = projects.find(
         (project) => project.featured,
@@ -17,6 +25,16 @@ export default function Projects() {
     const otherProjects = projects.filter(
         (project) => !project.featured,
     );
+
+    const filteredProjects = useMemo(() => {
+        if (activeFilter === "all") {
+            return otherProjects;
+        }
+
+        return otherProjects.filter(
+            (project) => project.category === activeFilter,
+        );
+    }, [activeFilter, otherProjects]);
 
     return (
         <section
@@ -37,13 +55,13 @@ export default function Projects() {
                     }
                     title={
                         locale === "fr"
-                            ? "Des projets conçus pour résoudre des problématiques concrètes"
-                            : "Projects designed to solve real-world challenges"
+                            ? "Des solutions conçues autour de problématiques concrètes"
+                            : "Solutions designed around real-world challenges"
                     }
                     description={
                         locale === "fr"
-                            ? "Une sélection de réalisations en Data Engineering, systèmes d’information, Business Intelligence, développement web et ingénierie logicielle."
-                            : "A selection of work in Data Engineering, information systems, Business Intelligence, web development and software engineering."
+                            ? "Une sélection de projets en Data Engineering, systèmes d’information, Business Intelligence, développement web, intelligence artificielle et ingénierie logicielle."
+                            : "A selection of projects in Data Engineering, information systems, Business Intelligence, web development, artificial intelligence and software engineering."
                     }
                 />
 
@@ -53,15 +71,71 @@ export default function Projects() {
                     </div>
                 )}
 
-                <div className="mt-10 grid gap-6 md:grid-cols-2">
-                    {otherProjects.map((project, index) => (
-                        <ProjectCard
-                            key={project.slug}
-                            project={project}
-                            index={index}
-                        />
-                    ))}
+                <div className="mt-14 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                    <div>
+                        <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
+                            {locale === "fr"
+                                ? "Autres réalisations"
+                                : "Other work"}
+                        </p>
+
+                        <h3 className="mt-3 text-2xl font-bold text-foreground">
+                            {locale === "fr"
+                                ? "Explorer mes projets"
+                                : "Explore my projects"}
+                        </h3>
+                    </div>
+
+                    <ProjectFilters
+                        activeFilter={activeFilter}
+                        onChange={setActiveFilter}
+                        locale={locale}
+                    />
                 </div>
+
+                <motion.div
+                    layout
+                    className="mt-8 grid gap-6 md:grid-cols-2"
+                >
+                    <AnimatePresence mode="popLayout">
+                        {filteredProjects.map((project, index) => (
+                            <motion.div
+                                layout
+                                key={project.slug}
+                                initial={{
+                                    opacity: 0,
+                                    scale: 0.97,
+                                }}
+                                animate={{
+                                    opacity: 1,
+                                    scale: 1,
+                                }}
+                                exit={{
+                                    opacity: 0,
+                                    scale: 0.97,
+                                }}
+                                transition={{
+                                    duration: 0.25,
+                                }}
+                            >
+                                <ProjectCard
+                                    project={project}
+                                    index={index}
+                                />
+                            </motion.div>
+                        ))}
+                    </AnimatePresence>
+                </motion.div>
+
+                {filteredProjects.length === 0 && (
+                    <div className="mt-10 rounded-3xl border border-dashed border-border p-10 text-center">
+                        <p className="text-muted-foreground">
+                            {locale === "fr"
+                                ? "Aucun projet disponible dans cette catégorie."
+                                : "No project is available in this category."}
+                        </p>
+                    </div>
+                )}
             </Container>
         </section>
     );
