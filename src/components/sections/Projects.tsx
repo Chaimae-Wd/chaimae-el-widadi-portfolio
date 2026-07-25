@@ -71,7 +71,7 @@ export default function Projects() {
                     </div>
                 )}
 
-                <div className="mt-14 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <div className="mt-14 flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
                     <div>
                         <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
                             {locale === "fr"
@@ -95,8 +95,7 @@ export default function Projects() {
 
                 <motion.div
                     layout
-                    className="mt-8 grid gap-6 md:grid-cols-2"
-                >
+                    className="mt-8 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2"                >
                     <AnimatePresence mode="popLayout">
                         {filteredProjects.map((project, index) => (
                             <motion.div

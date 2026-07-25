@@ -1,7 +1,5 @@
-import { cn } from "@/lib/utils";
-
 type SectionHeadingProps = {
-    eyebrow: string;
+    eyebrow?: string;
     title: string;
     description?: string;
     align?: "left" | "center";
@@ -13,26 +11,29 @@ export default function SectionHeading({
     title,
     description,
     align = "left",
-    className,
+    className = "",
 }: SectionHeadingProps) {
+    const alignmentClasses =
+        align === "center"
+            ? "mx-auto items-center text-center"
+            : "items-start text-left";
+
     return (
         <div
-            className={cn(
-                "max-w-3xl",
-                align === "center" && "mx-auto text-center",
-                className,
-            )}
+            className={`flex max-w-4xl flex-col ${alignmentClasses} ${className}`}
         >
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-primary sm:text-sm">
-                {eyebrow}
-            </p>
+            {eyebrow && (
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-primary sm:text-xs sm:tracking-[0.22em]">
+                    {eyebrow}
+                </p>
+            )}
 
-            <h2 className="mt-4 text-4xl font-bold tracking-[-0.04em] text-foreground sm:text-5xl lg:text-6xl">
+            <h2 className="mt-4 text-balance text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                 {title}
             </h2>
 
             {description && (
-                <p className="mt-6 text-base leading-8 text-muted-foreground sm:text-lg">
+                <p className="mt-5 max-w-3xl text-pretty text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8 lg:text-lg">
                     {description}
                 </p>
             )}

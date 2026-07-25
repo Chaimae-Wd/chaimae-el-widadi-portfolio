@@ -59,12 +59,14 @@ export default function Navbar() {
 
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 20);
+            setIsScrolled(window.scrollY > 16);
         };
 
         handleScroll();
 
-        window.addEventListener("scroll", handleScroll);
+        window.addEventListener("scroll", handleScroll, {
+            passive: true,
+        });
 
         return () => {
             window.removeEventListener(
@@ -91,12 +93,12 @@ export default function Navbar() {
     return (
         <>
             <header
-                className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-300 ${isScrolled
-                    ? "border-border bg-background/85 shadow-sm backdrop-blur-xl"
-                    : "border-transparent bg-background/60 backdrop-blur-md"
+                className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${isScrolled
+                    ? "border-border bg-background/90 shadow-sm backdrop-blur-xl"
+                    : "border-transparent bg-background/70 backdrop-blur-md"
                     }`}
             >
-                <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8">
+                <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-4 sm:h-18 sm:px-6 lg:h-20 lg:px-8 xl:px-10">
                     <Link
                         href="/#home"
                         aria-label={
@@ -104,18 +106,18 @@ export default function Navbar() {
                                 ? "Retour à l’accueil"
                                 : "Go to homepage"
                         }
-                        className="group flex items-center gap-3"
+                        className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
                     >
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground transition group-hover:scale-105">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-xs font-bold text-primary-foreground transition group-hover:scale-105 sm:h-10 sm:w-10 sm:text-sm">
                             CE
                         </div>
 
-                        <div className="hidden sm:block">
-                            <p className="text-sm font-bold tracking-tight text-foreground">
+                        <div className="hidden min-w-0 sm:block">
+                            <p className="truncate text-sm font-bold tracking-tight text-foreground">
                                 Chaimae El Widadi
                             </p>
 
-                            <p className="mt-0.5 text-xs text-muted-foreground">
+                            <p className="mt-0.5 max-w-[220px] truncate text-[11px] text-muted-foreground xl:max-w-none xl:text-xs">
                                 {locale === "fr"
                                     ? "Ingénierie des systèmes d’information"
                                     : "Information Systems Engineering"}
@@ -129,20 +131,20 @@ export default function Navbar() {
                                 ? "Navigation principale"
                                 : "Main navigation"
                         }
-                        className="hidden items-center gap-1 lg:flex"
+                        className="hidden items-center gap-0.5 xl:flex"
                     >
                         {navigationItems.map((item) => (
                             <Link
                                 key={item.key}
                                 href={item.href}
-                                className="rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-primary/5 hover:text-primary"
+                                className="whitespace-nowrap rounded-xl px-2.5 py-2 text-xs font-medium text-muted-foreground transition hover:bg-primary/5 hover:text-primary 2xl:px-3 2xl:text-sm"
                             >
                                 {navigationLabels[item.key][locale]}
                             </Link>
                         ))}
                     </nav>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-2">
                         <button
                             type="button"
                             onClick={toggleLanguage}
@@ -151,7 +153,7 @@ export default function Navbar() {
                                     ? "Passer le site en anglais"
                                     : "Switch website to French"
                             }
-                            className="flex h-10 min-w-10 items-center justify-center rounded-xl border border-border px-3 text-xs font-bold text-foreground transition hover:border-primary/40 hover:text-primary"
+                            className="flex h-9 min-w-9 items-center justify-center rounded-xl border border-border px-2.5 text-[11px] font-bold text-foreground transition hover:border-primary/40 hover:text-primary sm:h-10 sm:min-w-10 sm:px-3 sm:text-xs"
                         >
                             {locale === "fr" ? "EN" : "FR"}
                         </button>
@@ -166,7 +168,7 @@ export default function Navbar() {
                             onClick={() =>
                                 setIsMobileMenuOpen(true)
                             }
-                            className="flex h-10 w-10 items-center justify-center rounded-xl border border-border text-foreground transition hover:border-primary/40 hover:text-primary lg:hidden"
+                            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border text-foreground transition hover:border-primary/40 hover:text-primary sm:h-10 sm:w-10 xl:hidden"
                         >
                             <Menu className="h-5 w-5" />
                         </button>

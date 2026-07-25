@@ -12,25 +12,21 @@ export default function Contact() {
     return (
         <section
             id="contact"
-            className="relative scroll-mt-24 overflow-hidden border-t border-border py-24 sm:py-28 lg:py-32"
+            className="relative scroll-mt-20 overflow-hidden border-t border-border py-20 sm:scroll-mt-24 sm:py-24 lg:py-28 xl:py-32"
         >
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-40 top-24 -z-10 h-[28rem] w-[28rem] rounded-full bg-primary/10 blur-[140px]"
+                className="pointer-events-none absolute -right-48 top-16 -z-10 h-72 w-72 rounded-full bg-primary/10 blur-[110px] sm:h-[28rem] sm:w-[28rem] sm:blur-[140px]"
             />
 
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -left-40 bottom-0 -z-10 h-80 w-80 rounded-full bg-primary/5 blur-[120px]"
+                className="pointer-events-none absolute -left-40 bottom-0 -z-10 h-64 w-64 rounded-full bg-primary/5 blur-[100px] sm:h-80 sm:w-80 sm:blur-[120px]"
             />
 
             <Container>
                 <SectionHeading
-                    eyebrow={
-                        locale === "fr"
-                            ? "Contact"
-                            : "Contact"
-                    }
+                    eyebrow="Contact"
                     title={
                         locale === "fr"
                             ? "Transformons une idée en solution concrète"
@@ -43,7 +39,7 @@ export default function Contact() {
                     }
                 />
 
-                <div className="mt-14 grid items-start gap-7 lg:grid-cols-[0.85fr_1.15fr]">
+                <div className="mt-12 grid grid-cols-1 items-start gap-6 sm:mt-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-7 xl:grid-cols-[0.85fr_1.15fr]">
                     <ContactInformation locale={locale} />
 
                     <ContactForm locale={locale} />

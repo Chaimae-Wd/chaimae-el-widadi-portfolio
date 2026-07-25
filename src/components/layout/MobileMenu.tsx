@@ -66,14 +66,14 @@ export default function MobileMenu({
                         type="button"
                         aria-label={
                             locale === "fr"
-                                ? "Fermer l’arrière-plan du menu"
-                                : "Close menu overlay"
+                                ? "Fermer le menu"
+                                : "Close menu"
                         }
                         onClick={onClose}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm lg:hidden"
+                        className="fixed inset-0 z-[60] bg-black/55 backdrop-blur-sm xl:hidden"
                     />
 
                     <motion.aside
@@ -91,17 +91,23 @@ export default function MobileMenu({
                         }}
                         transition={{
                             duration: 0.3,
-                            ease: "easeOut",
+                            ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="fixed right-0 top-0 z-50 flex h-screen w-[85%] max-w-sm flex-col border-l border-border bg-background p-6 shadow-2xl lg:hidden"
+                        className="fixed inset-y-0 right-0 z-[70] flex h-dvh w-[88%] max-w-[360px] flex-col overflow-y-auto border-l border-border bg-background px-5 py-5 shadow-2xl sm:w-[420px] sm:max-w-[420px] sm:px-6 sm:py-6 xl:hidden"
                     >
                         <div className="flex items-center justify-between gap-4">
                             <Link
                                 href="/#home"
                                 onClick={onClose}
-                                className="text-lg font-bold tracking-tight text-foreground"
+                                className="min-w-0"
                             >
-                                Chaimae El Widadi
+                                <p className="truncate text-base font-bold tracking-tight text-foreground sm:text-lg">
+                                    Chaimae El Widadi
+                                </p>
+
+                                <p className="mt-1 truncate text-xs text-muted-foreground">
+                                    Data Engineering · Cloud · AI
+                                </p>
                             </Link>
 
                             <button
@@ -118,27 +124,20 @@ export default function MobileMenu({
                             </button>
                         </div>
 
-                        <nav
-                            aria-label={
-                                locale === "fr"
-                                    ? "Navigation mobile"
-                                    : "Mobile navigation"
-                            }
-                            className="mt-12 flex flex-col gap-2"
-                        >
+                        <nav className="mt-8 flex flex-col gap-1 sm:mt-10">
                             {navigationItems.map((item, index) => (
                                 <motion.div
                                     key={item.key}
                                     initial={{
                                         opacity: 0,
-                                        x: 20,
+                                        x: 18,
                                     }}
                                     animate={{
                                         opacity: 1,
                                         x: 0,
                                     }}
                                     transition={{
-                                        delay: 0.05 + index * 0.05,
+                                        delay: 0.04 + index * 0.04,
                                     }}
                                 >
                                     <Link
@@ -153,15 +152,22 @@ export default function MobileMenu({
                         </nav>
 
                         <div className="mt-auto border-t border-border pt-6">
-                            <p className="text-sm leading-6 text-muted-foreground">
+                            <p className="text-sm font-semibold text-foreground">
                                 {locale === "fr"
-                                    ? "Étudiante ingénieure"
-                                    : "Engineering Student"}
+                                    ? "Étudiante ingénieure MGSI"
+                                    : "MGSI Engineering Student"}
                             </p>
 
-                            <p className="mt-1 text-sm font-medium text-foreground">
-                                Data Engineering · Cloud · Big Data · AI
+                            <p className="mt-2 text-xs leading-6 text-muted-foreground">
+                                Data Engineering · Cloud · Big Data · Business Intelligence
                             </p>
+
+                            <a
+                                href="mailto:chaimaeelwidadi@gmail.com"
+                                className="mt-5 block break-all text-sm font-medium text-primary"
+                            >
+                                chaimaeelwidadi@gmail.com
+                            </a>
                         </div>
                     </motion.aside>
                 </>

@@ -250,8 +250,8 @@ export default function JourneyPage() {
 
                 <section className="border-y border-border bg-surface/30 py-24">
                     <Container>
-                        <div className="overflow-hidden rounded-[2.25rem] border border-primary/20 bg-primary/5 p-8 sm:p-12">
-                            <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+                        <div className="overflow-hidden rounded-[1.75rem] border border-primary/20 bg-primary/5 p-6 sm:rounded-[2.25rem] sm:p-8 lg:p-12">
+                            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-10">
                                 <div>
                                     <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
                                         {locale === "fr"
@@ -274,7 +274,7 @@ export default function JourneyPage() {
 
                                 <Link
                                     href="/#contact"
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
+                                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90 sm:w-auto"
                                 >
                                     {locale === "fr"
                                         ? "Échangeons"

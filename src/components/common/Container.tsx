@@ -1,18 +1,17 @@
-import type { HTMLAttributes } from "react";
+import type { ReactNode } from "react";
 
-import { cn } from "@/lib/utils";
-
-type ContainerProps = HTMLAttributes<HTMLDivElement>;
+type ContainerProps = {
+    children: ReactNode;
+    className?: string;
+};
 
 export default function Container({
-    className,
     children,
-    ...props
+    className = "",
 }: ContainerProps) {
     return (
         <div
-            className={cn("container-premium", className)}
-            {...props}
+            className={`mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 ${className}`}
         >
             {children}
         </div>
