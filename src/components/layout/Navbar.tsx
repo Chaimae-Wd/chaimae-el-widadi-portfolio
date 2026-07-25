@@ -1,29 +1,60 @@
 "use client";
 
-import { ArrowUpRight, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
-import Container from "@/components/common/Container";
-import LanguageToggle from "@/components/controls/LanguageToggle";
-import ThemeToggle from "@/components/controls/ThemeToggle";
+import MobileMenu from "@/components/layout/MobileMenu";
 import { useLanguage } from "@/contexts/LanguageContext";
 import {
     navigationItems,
     type NavigationKey,
 } from "@/data/navigation";
-import { translations } from "@/data/translations";
-import { cn } from "@/lib/utils";
 
-import MobileMenu from "./MobileMenu";
+const navigationLabels: Record<
+    NavigationKey,
+    {
+        fr: string;
+        en: string;
+    }
+> = {
+    home: {
+        fr: "Accueil",
+        en: "Home",
+    },
+    about: {
+        fr: "À propos",
+        en: "About",
+    },
+    expertise: {
+        fr: "Expertise",
+        en: "Expertise",
+    },
+    projects: {
+        fr: "Projets",
+        en: "Projects",
+    },
+    experience: {
+        fr: "Parcours",
+        en: "Journey",
+    },
+    certifications: {
+        fr: "Certifications",
+        en: "Certifications",
+    },
+    contact: {
+        fr: "Contact",
+        en: "Contact",
+    },
+};
 
 export default function Navbar() {
-    const { locale } = useLanguage();
+    const { locale, setLocale } = useLanguage();
 
-    const content = translations[locale];
-
-    const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] =
+        useState(false);
+
+    const [isScrolled, setIsScrolled] =
         useState(false);
 
     useEffect(() => {
@@ -33,123 +64,121 @@ export default function Navbar() {
 
         handleScroll();
 
-        window.addEventListener("scroll", handleScroll, {
-            passive: true,
-        });
+        window.addEventListener("scroll", handleScroll);
 
         return () => {
-            window.removeEventListener("scroll", handleScroll);
+            window.removeEventListener(
+                "scroll",
+                handleScroll,
+            );
         };
     }, []);
 
-    const closeMobileMenu = useCallback(() => {
-        setIsMobileMenuOpen(false);
-    }, []);
+    useEffect(() => {
+        document.body.style.overflow = isMobileMenuOpen
+            ? "hidden"
+            : "";
 
-    const getNavigationLabel = (key: NavigationKey) => {
-        return content.navigation[key];
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [isMobileMenuOpen]);
+
+    const toggleLanguage = () => {
+        setLocale(locale === "fr" ? "en" : "fr");
     };
 
     return (
         <>
             <header
-                className={cn(
-                    "fixed inset-x-0 top-0 z-40 transition-all duration-300",
-                    isScrolled
-                        ? "border-b border-border bg-background/80 shadow-[0_20px_60px_-36px_var(--shadow-color)] backdrop-blur-2xl"
-                        : "border-b border-transparent bg-transparent",
-                )}
+                className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-300 ${isScrolled
+                    ? "border-border bg-background/85 shadow-sm backdrop-blur-xl"
+                    : "border-transparent bg-background/60 backdrop-blur-md"
+                    }`}
             >
-                <Container>
-                    <div
-                        className={cn(
-                            "flex items-center justify-between gap-4 transition-all duration-300",
-                            isScrolled ? "h-16" : "h-20",
-                        )}
+                <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8">
+                    <Link
+                        href="/#home"
+                        aria-label={
+                            locale === "fr"
+                                ? "Retour à l’accueil"
+                                : "Go to homepage"
+                        }
+                        className="group flex items-center gap-3"
                     >
-                        <Link
-                            href="/"
-                            aria-label="Accueil — Chaimae El Widadi"
-                            className="group flex shrink-0 items-center gap-3"
-                        >
-                            <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl border border-primary/25 bg-primary/10 font-mono text-sm font-bold text-primary shadow-lg shadow-primary/10 transition duration-300 group-hover:-translate-y-0.5 group-hover:border-primary/50">
-                                <span className="absolute inset-0 bg-gradient-to-br from-primary/15 to-secondary/15 opacity-0 transition group-hover:opacity-100" />
-
-                                <span className="relative">CE</span>
-                            </span>
-
-                            <span className="hidden xl:block">
-                                <span className="block text-sm font-semibold tracking-tight text-foreground">
-                                    Chaimae El Widadi
-                                </span>
-
-                                <span className="block text-[11px] text-muted-foreground">
-                                    Information Systems & Data
-                                </span>
-                            </span>
-                        </Link>
-
-                        <nav
-                            aria-label="Navigation principale"
-                            className="hidden lg:block"
-                        >
-                            <ul className="flex items-center gap-1">
-                                {navigationItems.map((item) => (
-                                    <li key={item.key}>
-                                        <a
-                                            href={item.href}
-                                            className="relative inline-flex rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition duration-300 hover:bg-surface hover:text-foreground xl:px-4"
-                                        >
-                                            {getNavigationLabel(item.key)}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </nav>
-
-                        <div className="flex items-center gap-2">
-                            <div className="hidden items-center gap-2 md:flex">
-                                <LanguageToggle />
-                                <ThemeToggle />
-                            </div>
-
-                            <a
-                                href="#contact"
-                                className="group hidden min-h-10 items-center justify-center gap-2 rounded-full bg-foreground px-4 text-sm font-semibold text-background transition duration-300 hover:-translate-y-0.5 hover:shadow-lg xl:inline-flex"
-                            >
-                                {content.navbar.contactButton}
-
-                                <ArrowUpRight
-                                    aria-hidden="true"
-                                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                />
-                            </a>
-
-                            <button
-                                type="button"
-                                onClick={() => setIsMobileMenuOpen(true)}
-                                aria-label={content.navbar.openMenu}
-                                aria-expanded={isMobileMenuOpen}
-                                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface/70 text-foreground backdrop-blur-xl transition hover:border-primary/40 hover:bg-surface-elevated lg:hidden"
-                            >
-                                <Menu aria-hidden="true" className="h-5 w-5" />
-                            </button>
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground transition group-hover:scale-105">
+                            CE
                         </div>
-                    </div>
-                </Container>
 
-                <div
-                    aria-hidden="true"
-                    className={cn(
-                        "gradient-line h-px transition-opacity duration-300",
-                        isScrolled ? "opacity-40" : "opacity-0",
-                    )}
-                />
+                        <div className="hidden sm:block">
+                            <p className="text-sm font-bold tracking-tight text-foreground">
+                                Chaimae El Widadi
+                            </p>
+
+                            <p className="mt-0.5 text-xs text-muted-foreground">
+                                {locale === "fr"
+                                    ? "Ingénierie des systèmes d’information"
+                                    : "Information Systems Engineering"}
+                            </p>
+                        </div>
+                    </Link>
+
+                    <nav
+                        aria-label={
+                            locale === "fr"
+                                ? "Navigation principale"
+                                : "Main navigation"
+                        }
+                        className="hidden items-center gap-1 lg:flex"
+                    >
+                        {navigationItems.map((item) => (
+                            <Link
+                                key={item.key}
+                                href={item.href}
+                                className="rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-primary/5 hover:text-primary"
+                            >
+                                {navigationLabels[item.key][locale]}
+                            </Link>
+                        ))}
+                    </nav>
+
+                    <div className="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={toggleLanguage}
+                            aria-label={
+                                locale === "fr"
+                                    ? "Passer le site en anglais"
+                                    : "Switch website to French"
+                            }
+                            className="flex h-10 min-w-10 items-center justify-center rounded-xl border border-border px-3 text-xs font-bold text-foreground transition hover:border-primary/40 hover:text-primary"
+                        >
+                            {locale === "fr" ? "EN" : "FR"}
+                        </button>
+
+                        <button
+                            type="button"
+                            aria-label={
+                                locale === "fr"
+                                    ? "Ouvrir le menu"
+                                    : "Open menu"
+                            }
+                            onClick={() =>
+                                setIsMobileMenuOpen(true)
+                            }
+                            className="flex h-10 w-10 items-center justify-center rounded-xl border border-border text-foreground transition hover:border-primary/40 hover:text-primary lg:hidden"
+                        >
+                            <Menu className="h-5 w-5" />
+                        </button>
+                    </div>
+                </div>
             </header>
 
             <MobileMenu
                 isOpen={isMobileMenuOpen}
-                onClose={closeMobileMenu}
+                onClose={() =>
+                    setIsMobileMenuOpen(false)
+                }
             />
         </>
     );

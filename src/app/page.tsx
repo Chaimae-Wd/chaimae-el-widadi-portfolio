@@ -1,71 +1,17 @@
-"use client";
-
 import About from "@/components/sections/About";
-import Container from "@/components/common/Container";
+import Experience from "@/components/sections/Experience";
 import Expertise from "@/components/sections/Expertise";
 import Hero from "@/components/sections/Hero";
-import { useLanguage } from "@/contexts/LanguageContext";
-import { translations } from "@/data/translations";
 import Projects from "@/components/sections/Projects";
 
-export default function Home() {
-  const { locale } = useLanguage();
-  const content = translations[locale];
-
+export default function HomePage() {
   return (
-    <main className="relative min-h-screen overflow-hidden">
+    <main>
       <Hero />
-
       <About />
-
       <Expertise />
-
       <Projects />
-
-      <section
-        id="experience"
-        className="min-h-[70vh] scroll-mt-24 border-t border-border py-28"
-      >
-        <Container>
-          <p className="font-mono text-sm uppercase tracking-[0.2em] text-primary">
-            {content.navigation.experience}
-          </p>
-
-          <h2 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            {content.sections.experience.title}
-          </h2>
-        </Container>
-      </section>
-
-      <section
-        id="certifications"
-        className="min-h-[70vh] scroll-mt-24 border-t border-border py-28"
-      >
-        <Container>
-          <p className="font-mono text-sm uppercase tracking-[0.2em] text-primary">
-            {content.navigation.certifications}
-          </p>
-
-          <h2 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            {content.sections.certifications.title}
-          </h2>
-        </Container>
-      </section>
-
-      <section
-        id="contact"
-        className="min-h-[70vh] scroll-mt-24 border-t border-border py-28"
-      >
-        <Container>
-          <p className="font-mono text-sm uppercase tracking-[0.2em] text-primary">
-            {content.navigation.contact}
-          </p>
-
-          <h2 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            {content.sections.contact.title}
-          </h2>
-        </Container>
-      </section>
+      <Experience />
     </main>
   );
 }
