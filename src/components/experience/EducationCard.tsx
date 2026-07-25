@@ -35,8 +35,7 @@ export default function EducationCard({
             transition={{
                 duration: 0.6,
             }}
-            className="relative overflow-hidden rounded-[2rem] border border-border bg-surface/60 p-7 backdrop-blur-xl sm:p-9"
-        >
+            className="premium-card relative overflow-hidden rounded-[2rem] border border-border bg-surface/60 p-7 backdrop-blur-xl sm:p-9"        >
             <div
                 aria-hidden="true"
                 className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl"

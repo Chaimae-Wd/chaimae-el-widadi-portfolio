@@ -33,8 +33,7 @@ export default function ProjectCard({
                 duration: 0.55,
                 delay: index * 0.07,
             }}
-            className="group overflow-hidden rounded-[2rem] border border-border bg-surface/60 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-2xl"
-        >
+            className="premium-card group overflow-hidden rounded-[2rem] border border-border bg-surface/60 backdrop-blur-xl transition duration-300 hover:border-primary/40 hover:shadow-2xl"        >
             <div className="relative aspect-[16/10] overflow-hidden bg-muted">
                 <Image
                     src={project.cover}

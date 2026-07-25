@@ -40,8 +40,7 @@ export default function InternshipCard({
             transition={{
                 duration: 0.65,
             }}
-            className="relative overflow-hidden rounded-[2rem] border border-primary/20 bg-primary/5 p-7 shadow-xl shadow-primary/5 sm:p-9"
-        >
+            className="premium-card relative overflow-hidden rounded-[2rem] border border-primary/20 bg-primary/5 p-7 shadow-xl shadow-primary/5 sm:p-9"        >
             <div
                 aria-hidden="true"
                 className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl"
