@@ -12,7 +12,11 @@ type LanguageToggleProps = {
 export default function LanguageToggle({
     className,
 }: LanguageToggleProps) {
-    const { locale, toggleLocale } = useLanguage();
+    const { locale, setLocale } = useLanguage();
+
+    const toggleLocale = () => {
+        setLocale(locale === "fr" ? "en" : "fr");
+    };
 
     const nextLanguage = locale === "fr" ? "anglais" : "français";
 

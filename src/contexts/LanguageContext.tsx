@@ -2,30 +2,28 @@
 
 import {
     createContext,
-    useCallback,
     useContext,
-    useMemo,
+    useEffect,
     useState,
     type ReactNode,
 } from "react";
 
-import type { Locale } from "@/types";
+type Locale = "fr" | "en";
 
 type LanguageContextValue = {
     locale: Locale;
     setLocale: (locale: Locale) => void;
-    toggleLocale: () => void;
 };
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(
     undefined,
 );
 
-type LanguageProviderProps = {
+export function LanguageProvider({
+    children,
+}: {
     children: ReactNode;
-};
-
-export function LanguageProvider({ children }: LanguageProviderProps) {
+}) {
     const [locale, setLocaleState] = useState<Locale>(() => {
         if (typeof window === "undefined") {
             return "fr";
@@ -38,27 +36,17 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
             : "fr";
     });
 
-    const setLocale = useCallback((newLocale: Locale) => {
+    useEffect(() => {
+        document.documentElement.lang = locale;
+    }, [locale]);
+
+    const setLocale = (newLocale: Locale) => {
         setLocaleState(newLocale);
         window.localStorage.setItem("portfolio-locale", newLocale);
-        document.documentElement.lang = newLocale;
-    }, []);
-
-    const toggleLocale = useCallback(() => {
-        setLocale(locale === "fr" ? "en" : "fr");
-    }, [locale, setLocale]);
-
-    const value = useMemo(
-        () => ({
-            locale,
-            setLocale,
-            toggleLocale,
-        }),
-        [locale, setLocale, toggleLocale],
-    );
+    };
 
     return (
-        <LanguageContext.Provider value={value}>
+        <LanguageContext.Provider value={{ locale, setLocale }}>
             {children}
         </LanguageContext.Provider>
     );
@@ -69,7 +57,7 @@ export function useLanguage() {
 
     if (!context) {
         throw new Error(
-            "useLanguage doit être utilisé dans un LanguageProvider.",
+            "useLanguage doit être utilisé dans LanguageProvider",
         );
     }
 

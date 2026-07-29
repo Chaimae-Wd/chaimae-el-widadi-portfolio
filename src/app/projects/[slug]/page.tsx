@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import PageTransition from "@/components/animations/PageTransition";
+import JsonLd from "@/components/seo/JsonLd";
 import { notFound } from "next/navigation";
 import {
     ArrowLeft,
@@ -10,7 +11,9 @@ import {
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
+import PageTransition from "@/components/animations/PageTransition";
 import Container from "@/components/common/Container";
+import { siteConfig } from "@/config/site";
 import {
     getProjectBySlug,
     projectCategoryLabels,
@@ -23,6 +26,8 @@ type ProjectPageProps = {
     }>;
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
     return projects.map((project) => ({
         slug: project.slug,
@@ -31,19 +36,94 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
     params,
-}: ProjectPageProps) {
+}: ProjectPageProps): Promise<Metadata> {
     const { slug } = await params;
     const project = getProjectBySlug(slug);
 
     if (!project) {
         return {
-            title: "Project not found",
+            title: "Projet introuvable",
+            description:
+                "Le projet demandé n’existe pas ou n’est plus disponible.",
+            robots: {
+                index: false,
+                follow: false,
+            },
         };
     }
 
+    const projectUrl = `${siteConfig.url}/projects/${project.slug}`;
+
+    const projectImageUrl = new URL(
+        project.cover,
+        siteConfig.url,
+    ).toString();
+
+    const title = project.title.fr;
+    const description = project.description.fr;
+
+    const keywords = Array.from(
+        new Set([
+            siteConfig.name,
+            project.title.fr,
+            project.title.en,
+            projectCategoryLabels[project.category].fr,
+            projectCategoryLabels[project.category].en,
+            ...project.technologies,
+            ...project.skills,
+            "portfolio Data Engineering",
+            "projet ingénierie",
+            "Cloud",
+            "Big Data",
+            "intelligence artificielle",
+        ]),
+    );
+
     return {
-        title: `${project.title.en} | Chaimae El Widadi`,
-        description: project.description.en,
+        title,
+
+        description,
+
+        keywords,
+
+        alternates: {
+            canonical: `/projects/${project.slug}`,
+        },
+
+        openGraph: {
+            type: "article",
+            locale: "fr_FR",
+            alternateLocale: ["en_US"],
+            url: projectUrl,
+            title: `${project.title.fr} | ${siteConfig.name}`,
+            description,
+            siteName: `${siteConfig.name} Portfolio`,
+            images: [
+                {
+                    url: projectImageUrl,
+                    alt: project.title.fr,
+                },
+            ],
+        },
+
+        twitter: {
+            card: "summary_large_image",
+            title: `${project.title.fr} | ${siteConfig.name}`,
+            description,
+            images: [projectImageUrl],
+        },
+
+        robots: {
+            index: true,
+            follow: true,
+            googleBot: {
+                index: true,
+                follow: true,
+                "max-image-preview": "large",
+                "max-snippet": -1,
+                "max-video-preview": -1,
+            },
+        },
     };
 }
 
@@ -67,8 +147,53 @@ export default async function ProjectPage({
     const isLakehouse =
         project.slug === "industrial-lakehouse";
 
+    const projectUrl = `${siteConfig.url}/projects/${project.slug}`;
+
+    const projectImageUrl = new URL(
+        project.cover,
+        siteConfig.url,
+    ).toString();
+
+    const projectJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        name: project.title.fr,
+        alternateName: project.title.en,
+        headline: project.title.fr,
+        description: project.description.fr,
+        url: projectUrl,
+        image: projectImageUrl,
+        inLanguage: ["fr-FR", "en-US"],
+        author: {
+            "@type": "Person",
+            name: siteConfig.name,
+            url: siteConfig.url,
+        },
+        creator: {
+            "@type": "Person",
+            name: siteConfig.name,
+            url: siteConfig.url,
+        },
+        keywords: project.technologies.join(", "),
+        about: project.skills,
+        genre: projectCategoryLabels[project.category].fr,
+        isPartOf: {
+            "@type": "WebSite",
+            name: `${siteConfig.name} Portfolio`,
+            url: siteConfig.url,
+        },
+        ...(project.github
+            ? {
+                codeRepository: project.github,
+            }
+            : {}),
+    };
+
     return (
         <PageTransition>
+            <JsonLd data={projectJsonLd} />
+
+            <main className="min-h-screen bg-background pb-24"></main>
             <main className="min-h-screen bg-background pb-24">
                 <section className="border-b border-border pb-20 pt-32">
                     <Container>
@@ -77,13 +202,18 @@ export default async function ProjectPage({
                             className="inline-flex items-center gap-2 text-sm text-muted-foreground transition hover:text-primary"
                         >
                             <ArrowLeft className="h-4 w-4" />
+
                             Retour aux projets
                         </Link>
 
                         <div className="mt-10 grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
                             <div>
                                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-primary">
-                                    {projectCategoryLabels[project.category].fr}
+                                    {
+                                        projectCategoryLabels[
+                                            project.category
+                                        ].fr
+                                    }
                                 </p>
 
                                 <h1 className="mt-5 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
@@ -99,14 +229,16 @@ export default async function ProjectPage({
                                 </p>
 
                                 <div className="mt-7 flex flex-wrap gap-2">
-                                    {project.technologies.map((technology) => (
-                                        <span
-                                            key={technology}
-                                            className="rounded-full border border-primary/20 bg-primary/5 px-3.5 py-2 text-xs font-medium text-foreground"
-                                        >
-                                            {technology}
-                                        </span>
-                                    ))}
+                                    {project.technologies.map(
+                                        (technology) => (
+                                            <span
+                                                key={technology}
+                                                className="rounded-full border border-primary/20 bg-primary/5 px-3.5 py-2 text-xs font-medium text-foreground"
+                                            >
+                                                {technology}
+                                            </span>
+                                        ),
+                                    )}
                                 </div>
 
                                 <div className="mt-9 flex flex-wrap gap-3">
@@ -118,6 +250,7 @@ export default async function ProjectPage({
                                             className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
                                         >
                                             <FaGithub className="h-4 w-4" />
+
                                             GitHub
                                         </a>
                                     )}
@@ -130,6 +263,7 @@ export default async function ProjectPage({
                                             className="inline-flex items-center gap-2 rounded-xl border border-border px-5 py-3 text-sm font-semibold text-foreground transition hover:border-primary/40 hover:text-primary"
                                         >
                                             <ExternalLink className="h-4 w-4" />
+
                                             Démo
                                         </a>
                                     )}
@@ -167,10 +301,10 @@ export default async function ProjectPage({
                                 <p>{project.description.fr}</p>
 
                                 <p>
-                                    Ce projet a été conçu pour appliquer une démarche
-                                    complète d’ingénierie : analyse du besoin,
-                                    conception de la solution, développement,
-                                    validation et documentation.
+                                    Ce projet a été conçu pour appliquer une
+                                    démarche complète d’ingénierie : analyse du
+                                    besoin, conception de la solution,
+                                    développement, validation et documentation.
                                 </p>
                             </div>
                         </div>
@@ -191,11 +325,12 @@ export default async function ProjectPage({
                                     </h2>
 
                                     <p className="mt-5 leading-8 text-muted-foreground">
-                                        Les données industrielles sont centralisées dans
-                                        PostgreSQL, puis ingérées par des pipelines batch
-                                        et streaming. Elles traversent ensuite les couches
-                                        Bronze, Silver et Gold avant leur exploitation
-                                        analytique dans Power BI.
+                                        Les données industrielles sont
+                                        centralisées dans PostgreSQL, puis
+                                        ingérées par des pipelines batch et
+                                        streaming. Elles traversent ensuite les
+                                        couches Bronze, Silver et Gold avant leur
+                                        exploitation analytique dans Power BI.
                                     </p>
                                 </div>
 
@@ -225,19 +360,22 @@ export default async function ProjectPage({
                                     {[
                                         {
                                             src: "/projects/lakehouse/airflow.png",
-                                            title: "Orchestration avec Apache Airflow",
+                                            title:
+                                                "Orchestration avec Apache Airflow",
                                             description:
                                                 "Le DAG orchestre la vérification de PostgreSQL, l’ingestion Bronze, les transformations Silver et Gold, la validation et la publication des données.",
                                         },
                                         {
                                             src: "/projects/lakehouse/dashboard.png",
-                                            title: "Dashboard industriel Power BI",
+                                            title:
+                                                "Dashboard industriel Power BI",
                                             description:
                                                 "Le tableau de bord permet de suivre la production, la qualité, la consommation énergétique, la maintenance et les alertes.",
                                         },
                                         {
                                             src: "/projects/lakehouse/postgresql.png",
-                                            title: "Base de données industrielle PostgreSQL",
+                                            title:
+                                                "Base de données industrielle PostgreSQL",
                                             description:
                                                 "Le modèle contient les ateliers, les machines, les techniciens, les capteurs, la production, la maintenance et les alertes.",
                                         },
@@ -311,10 +449,10 @@ export default async function ProjectPage({
                                 </h2>
 
                                 <p className="mt-6 leading-8 text-foreground/80">
-                                    Le projet démontre ma capacité à transformer un besoin
-                                    fonctionnel en solution technique structurée, à
-                                    sélectionner les technologies adaptées et à documenter
-                                    les choix réalisés.
+                                    Le projet démontre ma capacité à transformer
+                                    un besoin fonctionnel en solution technique
+                                    structurée, à sélectionner les technologies
+                                    adaptées et à documenter les choix réalisés.
                                 </p>
                             </article>
                         </div>

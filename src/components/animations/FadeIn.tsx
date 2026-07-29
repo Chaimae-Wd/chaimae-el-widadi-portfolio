@@ -53,7 +53,11 @@ export default function FadeIn({
         useReducedMotion();
 
     if (shouldReduceMotion) {
-        return <div {...props}>{children}</div>;
+        return (
+            <motion.div {...props}>
+                {children}
+            </motion.div>
+        );
     }
 
     const selectedVariants =
