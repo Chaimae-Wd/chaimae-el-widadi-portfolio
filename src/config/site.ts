@@ -7,7 +7,7 @@ export const siteConfig = {
     description:
         "Portfolio professionnel de Chaimae El Widadi, étudiante ingénieure en systèmes d’information, orientée Data Engineering, Cloud, Big Data et Intelligence Artificielle.",
 
-    url: "http://localhost:3000",
+    url: "https://chaimae-el-widadi-portfolio.vercel.app",
 
     locale: "fr_MA",
 
