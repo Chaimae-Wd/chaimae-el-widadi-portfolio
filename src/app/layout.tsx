@@ -36,6 +36,10 @@ export const metadata: Metadata = {
 
   description: siteConfig.description,
 
+  verification: {
+    google: "7MYW0M-9zRHs-yha5S4xMFFfD3t3ZWvpuIl4nBejNag",
+  },
+
   keywords: [...siteConfig.keywords],
 
   authors: [
