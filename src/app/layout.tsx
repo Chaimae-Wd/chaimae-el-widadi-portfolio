@@ -11,6 +11,7 @@ import AppProviders from "@/components/providers/AppProviders";
 import Navbar from "@/components/layout/Navbar";
 import { siteConfig } from "@/config/site";
 import JsonLd from "@/components/seo/JsonLd";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 import "./globals.css";
 
@@ -211,10 +212,7 @@ export default function RootLayout({
       lang="fr"
       suppressHydrationWarning
     >
-      <body
-        suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} min-h-screen overflow-x-hidden bg-background text-foreground antialiased`}
-      >
+      <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <JsonLd data={personJsonLd} />
         <JsonLd data={websiteJsonLd} />
 
@@ -222,6 +220,8 @@ export default function RootLayout({
           <Navbar />
           {children}
         </AppProviders>
+
+        <GoogleAnalytics gaId="G-JVZYY5PEH0" />
       </body>
     </html>
   );
