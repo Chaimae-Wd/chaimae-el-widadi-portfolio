@@ -1,5 +1,3 @@
-"use client";
-
 import TimelineItem from "@/components/experience/TimelineItem";
 import type {
     Locale,
@@ -22,7 +20,6 @@ export default function JourneyTimeline({
                     key={`${item.year}-${item.title.en}`}
                     item={item}
                     locale={locale}
-                    index={index}
                     isLast={index === entries.length - 1}
                 />
             ))}

@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import {
     CheckCircle2,
     CircleDashed,
@@ -15,14 +12,12 @@ import type {
 type TimelineItemProps = {
     item: TimelineEntry;
     locale: Locale;
-    index: number;
     isLast: boolean;
 };
 
 export default function TimelineItem({
     item,
     locale,
-    index,
     isLast,
 }: TimelineItemProps) {
     const statusLabel = {
@@ -48,25 +43,7 @@ export default function TimelineItem({
                 : CircleDashed;
 
     return (
-        <motion.article
-            initial={{
-                opacity: 0,
-                y: 24,
-            }}
-            whileInView={{
-                opacity: 1,
-                y: 0,
-            }}
-            viewport={{
-                once: true,
-                amount: 0.2,
-            }}
-            transition={{
-                duration: 0.55,
-                delay: index * 0.08,
-            }}
-            className="relative grid min-w-0 grid-cols-[44px_1fr] gap-3 pb-10 sm:grid-cols-[110px_44px_1fr] sm:gap-5 sm:pb-12"
-        >
+        <article className="relative grid min-w-0 grid-cols-[44px_1fr] gap-3 pb-10 sm:grid-cols-[110px_44px_1fr] sm:gap-5 sm:pb-12">
             {!isLast && (
                 <div
                     aria-hidden="true"
@@ -88,7 +65,10 @@ export default function TimelineItem({
 
             <div className="relative col-start-1 row-start-1 flex justify-center sm:col-start-2">
                 <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-primary/30 bg-background text-primary shadow-lg shadow-primary/10">
-                    <StatusIcon className="h-5 w-5" />
+                    <StatusIcon
+                        aria-hidden="true"
+                        className="h-5 w-5"
+                    />
                 </div>
             </div>
 
@@ -130,6 +110,6 @@ export default function TimelineItem({
                     </div>
                 </div>
             </div>
-        </motion.article>
+        </article>
     );
 }
