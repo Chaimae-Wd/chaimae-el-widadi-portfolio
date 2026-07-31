@@ -4,19 +4,19 @@ import type {
 } from "framer-motion";
 
 export const smoothTransition: Transition = {
-    duration: 0.6,
+    duration: 0.5,
     ease: [0.22, 1, 0.36, 1],
 };
 
 export const fastTransition: Transition = {
-    duration: 0.3,
+    duration: 0.25,
     ease: [0.22, 1, 0.36, 1],
 };
 
 export const fadeInVariants: Variants = {
     hidden: {
         opacity: 0,
-        y: 24,
+        y: 20,
     },
 
     visible: {
@@ -29,7 +29,7 @@ export const fadeInVariants: Variants = {
 export const fadeInLeftVariants: Variants = {
     hidden: {
         opacity: 0,
-        x: -32,
+        x: -24,
     },
 
     visible: {
@@ -42,7 +42,7 @@ export const fadeInLeftVariants: Variants = {
 export const fadeInRightVariants: Variants = {
     hidden: {
         opacity: 0,
-        x: 32,
+        x: 24,
     },
 
     visible: {
@@ -55,7 +55,7 @@ export const fadeInRightVariants: Variants = {
 export const scaleInVariants: Variants = {
     hidden: {
         opacity: 0,
-        scale: 0.96,
+        scale: 0.98,
     },
 
     visible: {
@@ -70,8 +70,8 @@ export const staggerContainerVariants: Variants = {
 
     visible: {
         transition: {
-            staggerChildren: 0.09,
-            delayChildren: 0.08,
+            staggerChildren: 0.06,
+            delayChildren: 0.04,
         },
     },
 };
@@ -79,36 +79,12 @@ export const staggerContainerVariants: Variants = {
 export const staggerItemVariants: Variants = {
     hidden: {
         opacity: 0,
-        y: 22,
+        y: 18,
     },
 
     visible: {
         opacity: 1,
         y: 0,
         transition: smoothTransition,
-    },
-};
-
-export const pageTransitionVariants: Variants = {
-    initial: {
-        opacity: 0,
-        y: 10,
-    },
-
-    animate: {
-        opacity: 1,
-        y: 0,
-        transition: {
-            duration: 0.45,
-            ease: [0.22, 1, 0.36, 1],
-        },
-    },
-
-    exit: {
-        opacity: 0,
-        y: -8,
-        transition: {
-            duration: 0.25,
-        },
     },
 };
