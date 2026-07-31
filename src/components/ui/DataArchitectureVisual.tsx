@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import {
     BarChart3,
     Cloud,
@@ -33,24 +32,7 @@ export default function DataArchitectureVisual() {
     ];
 
     return (
-        <motion.div
-            initial={{
-                opacity: 0,
-                y: 30,
-                scale: 0.97,
-            }}
-            animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-            }}
-            transition={{
-                duration: 0.8,
-                delay: 0.3,
-                ease: [0.22, 1, 0.36, 1],
-            }}
-            className="relative"
-        >
+        <div className="architecture-enter relative">
             <div className="absolute -inset-8 -z-10 rounded-full bg-primary/10 blur-3xl" />
 
             <div className="glass-card relative overflow-hidden rounded-[2rem] p-5 sm:p-7">
@@ -95,24 +77,18 @@ export default function DataArchitectureVisual() {
                             const Icon = pipelineIcons[index];
 
                             return (
-                                <motion.div
+                                <div
                                     key={label}
-                                    initial={{
-                                        opacity: 0,
-                                        x: -18,
+                                    style={{
+                                        animationDelay: `${550 + index * 90}ms`,
                                     }}
-                                    animate={{
-                                        opacity: 1,
-                                        x: 0,
-                                    }}
-                                    transition={{
-                                        duration: 0.5,
-                                        delay: 0.55 + index * 0.1,
-                                    }}
-                                    className="group relative flex items-center gap-4 rounded-2xl border border-border bg-background/55 p-4 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-surface-elevated md:flex-col md:items-start"
+                                    className="pipeline-enter group relative flex items-center gap-4 rounded-2xl border border-border bg-background/55 p-4 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-surface-elevated md:flex-col md:items-start"
                                 >
                                     <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary/25 bg-primary/10 text-primary shadow-lg shadow-primary/10">
-                                        <Icon aria-hidden="true" className="h-5 w-5" />
+                                        <Icon
+                                            aria-hidden="true"
+                                            className="h-5 w-5"
+                                        />
 
                                         <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-background bg-success" />
                                     </div>
@@ -126,7 +102,7 @@ export default function DataArchitectureVisual() {
                                             {label}
                                         </p>
                                     </div>
-                                </motion.div>
+                                </div>
                             );
                         })}
                     </div>
@@ -164,6 +140,6 @@ export default function DataArchitectureVisual() {
                     </div>
                 </div>
             </div>
-        </motion.div>
+        </div>
     );
 }
