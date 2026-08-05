@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+//import { motion } from "framer-motion";
 import {
     BarChart3,
     Boxes,
@@ -106,24 +106,8 @@ export default function Expertise() {
                         const Icon = categoryIcons[index];
 
                         return (
-                            <motion.article
+                            <article
                                 key={category.title}
-                                initial={{
-                                    opacity: 0,
-                                    y: 25,
-                                }}
-                                whileInView={{
-                                    opacity: 1,
-                                    y: 0,
-                                }}
-                                viewport={{
-                                    once: true,
-                                    amount: 0.2,
-                                }}
-                                transition={{
-                                    duration: 0.55,
-                                    delay: index * 0.07,
-                                }}
                                 className={[
                                     "group rounded-[2rem] border border-border",
                                     "bg-surface/55 p-6 backdrop-blur-xl",
@@ -174,7 +158,7 @@ export default function Expertise() {
                                         ))}
                                     </div>
                                 </div>
-                            </motion.article>
+                            </article>
                         );
                     })}
                 </div>
@@ -224,24 +208,9 @@ export default function Expertise() {
                             const title = expertise.technologyGroups[group.key];
 
                             return (
-                                <motion.article
+                                <article
                                     key={group.key}
-                                    initial={{
-                                        opacity: 0,
-                                        y: 24,
-                                    }}
-                                    whileInView={{
-                                        opacity: 1,
-                                        y: 0,
-                                    }}
-                                    viewport={{
-                                        once: true,
-                                        amount: 0.25,
-                                    }}
-                                    transition={{
-                                        duration: 0.55,
-                                        delay: index * 0.06,
-                                    }}
+
                                     className="glass-card rounded-[1.75rem] p-5 sm:p-6"
                                 >
                                     <div className="flex items-center gap-4 border-b border-border pb-5">
@@ -275,7 +244,7 @@ export default function Expertise() {
                                             />
                                         ))}
                                     </div>
-                                </motion.article>
+                                </article>
                             );
                         })}
                     </div>
@@ -303,24 +272,8 @@ export default function Expertise() {
                                 const Icon = step.icon;
 
                                 return (
-                                    <motion.article
+                                    <article
                                         key={step.title}
-                                        initial={{
-                                            opacity: 0,
-                                            y: 22,
-                                        }}
-                                        whileInView={{
-                                            opacity: 1,
-                                            y: 0,
-                                        }}
-                                        viewport={{
-                                            once: true,
-                                            amount: 0.3,
-                                        }}
-                                        transition={{
-                                            duration: 0.55,
-                                            delay: index * 0.1,
-                                        }}
                                         className="relative rounded-3xl border border-border bg-background/70 p-6 backdrop-blur-xl"
                                     >
                                         <div className="flex items-center justify-between">
@@ -343,29 +296,14 @@ export default function Expertise() {
                                         <p className="mt-3 text-sm leading-7 text-muted-foreground">
                                             {step.description}
                                         </p>
-                                    </motion.article>
+                                    </article>
                                 );
                             })}
                         </div>
                     </div>
                 </div>
 
-                <motion.div
-                    initial={{
-                        opacity: 0,
-                        y: 24,
-                    }}
-                    whileInView={{
-                        opacity: 1,
-                        y: 0,
-                    }}
-                    viewport={{
-                        once: true,
-                        amount: 0.3,
-                    }}
-                    transition={{
-                        duration: 0.65,
-                    }}
+                <div
                     className="mt-20 rounded-[2rem] border border-primary/20 bg-primary/5 p-6 sm:p-8"
                 >
                     <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
@@ -386,7 +324,7 @@ export default function Expertise() {
                             </p>
                         </div>
                     </div>
-                </motion.div>
+                </div>
             </Container>
         </section>
     );

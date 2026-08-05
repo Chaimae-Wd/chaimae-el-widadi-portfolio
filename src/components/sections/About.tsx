@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+//import { motion } from "framer-motion";
 import {
     BookOpenCheck,
     BriefcaseBusiness,
@@ -148,14 +148,7 @@ export default function About() {
                 />
 
                 <div className="mt-14 grid items-start gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 xl:gap-14">
-                    <motion.div
-                        initial={{ opacity: 0, y: 28 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{
-                            duration: 0.65,
-                            ease: [0.22, 1, 0.36, 1],
-                        }}
+                    <div
                         className="min-w-0"
                     >
                         <div className="space-y-6 text-base leading-8 text-muted-foreground sm:text-lg">
@@ -206,17 +199,9 @@ export default function About() {
                                 );
                             })}
                         </div>
-                    </motion.div>
+                    </div>
 
-                    <motion.aside
-                        initial={{ opacity: 0, y: 30, scale: 0.98 }}
-                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{
-                            duration: 0.7,
-                            delay: 0.1,
-                            ease: [0.22, 1, 0.36, 1],
-                        }}
+                    <aside
                         className="glass-card relative self-start overflow-hidden rounded-[2rem] border border-primary/20 p-4 shadow-[0_25px_80px_rgba(59,130,246,0.10)] sm:p-6"
                     >
                         <div
@@ -330,7 +315,7 @@ export default function About() {
                                 ))}
                             </div>
                         </div>
-                    </motion.aside>
+                    </aside>
                 </div>
 
                 <div className="mt-24">
@@ -349,15 +334,9 @@ export default function About() {
                             const Icon = value.icon;
 
                             return (
-                                <motion.article
+                                <article
                                     key={value.title}
-                                    initial={{ opacity: 0, y: 24 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true, amount: 0.25 }}
-                                    transition={{
-                                        duration: 0.55,
-                                        delay: index * 0.08,
-                                    }}
+
                                     className="group rounded-3xl border border-border bg-surface/55 p-6 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-primary/35 hover:bg-surface-elevated hover:shadow-xl"
                                 >
                                     <div className="flex items-center justify-between">
@@ -377,17 +356,13 @@ export default function About() {
                                     <p className="mt-3 text-sm leading-7 text-muted-foreground">
                                         {value.description}
                                     </p>
-                                </motion.article>
+                                </article>
                             );
                         })}
                     </div>
                 </div>
 
-                <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.65 }}
+                <div
                     className="mt-20 rounded-[2rem] border border-border bg-background/45 p-6 sm:p-8"
                 >
                     <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
@@ -414,7 +389,7 @@ export default function About() {
                             ))}
                         </div>
                     </div>
-                </motion.div>
+                </div>
             </Container>
         </section>
     );

@@ -95,27 +95,13 @@ export default function Projects() {
 
                 <motion.div
                     layout
-                    className="mt-8 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2"                >
+                    className="mt-8 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2"
+                >
                     <AnimatePresence mode="popLayout">
                         {filteredProjects.map((project, index) => (
                             <motion.div
                                 layout
                                 key={project.slug}
-                                initial={{
-                                    opacity: 0,
-                                    scale: 0.97,
-                                }}
-                                animate={{
-                                    opacity: 1,
-                                    scale: 1,
-                                }}
-                                exit={{
-                                    opacity: 0,
-                                    scale: 0.97,
-                                }}
-                                transition={{
-                                    duration: 0.25,
-                                }}
                             >
                                 <ProjectCard
                                     project={project}
@@ -126,16 +112,18 @@ export default function Projects() {
                     </AnimatePresence>
                 </motion.div>
 
-                {filteredProjects.length === 0 && (
-                    <div className="mt-10 rounded-3xl border border-dashed border-border p-10 text-center">
-                        <p className="text-muted-foreground">
-                            {locale === "fr"
-                                ? "Aucun projet disponible dans cette catégorie."
-                                : "No project is available in this category."}
-                        </p>
-                    </div>
-                )}
-            </Container>
-        </section>
+                {
+                    filteredProjects.length === 0 && (
+                        <div className="mt-10 rounded-3xl border border-dashed border-border p-10 text-center">
+                            <p className="text-muted-foreground">
+                                {locale === "fr"
+                                    ? "Aucun projet disponible dans cette catégorie."
+                                    : "No project is available in this category."}
+                            </p>
+                        </div>
+                    )
+                }
+            </Container >
+        </section >
     );
 }

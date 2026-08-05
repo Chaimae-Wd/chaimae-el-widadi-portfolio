@@ -17,7 +17,7 @@ import {
     Phone,
     Sparkles,
 } from "lucide-react";
-import { motion } from "framer-motion";
+//import { motion } from "framer-motion";
 
 import Container from "@/components/common/Container";
 import SocialLinks from "@/components/contact/SocialLinks";
@@ -134,23 +134,7 @@ export default function Contact() {
 
                 <div className="mt-14 grid items-start gap-7 lg:grid-cols-[0.92fr_1.08fr] xl:gap-9">
                     {/* Colonne gauche : profil et disponibilité */}
-                    <motion.article
-                        initial={{
-                            opacity: 0,
-                            x: -24,
-                        }}
-                        whileInView={{
-                            opacity: 1,
-                            x: 0,
-                        }}
-                        viewport={{
-                            once: true,
-                            amount: 0.15,
-                        }}
-                        transition={{
-                            duration: 0.65,
-                            ease: [0.22, 1, 0.36, 1],
-                        }}
+                    <article
                         className="relative overflow-hidden rounded-[2rem] border border-border bg-surface/50 p-5 backdrop-blur-xl sm:p-7"
                     >
                         <div
@@ -270,27 +254,10 @@ export default function Contact() {
                                 })}
                             </div>
                         </div>
-                    </motion.article>
+                    </article>
 
                     {/* Colonne droite : coordonnées et réseaux */}
-                    <motion.article
-                        initial={{
-                            opacity: 0,
-                            x: 24,
-                        }}
-                        whileInView={{
-                            opacity: 1,
-                            x: 0,
-                        }}
-                        viewport={{
-                            once: true,
-                            amount: 0.15,
-                        }}
-                        transition={{
-                            duration: 0.65,
-                            delay: 0.08,
-                            ease: [0.22, 1, 0.36, 1],
-                        }}
+                    <article
                         className="relative overflow-hidden rounded-[2rem] border border-border bg-surface/50 p-6 backdrop-blur-xl sm:p-8 lg:p-9"
                     >
                         <div
@@ -440,7 +407,7 @@ export default function Contact() {
                                 </div>
                             </div>
                         </div>
-                    </motion.article>
+                    </article>
                 </div>
             </Container>
         </section>
