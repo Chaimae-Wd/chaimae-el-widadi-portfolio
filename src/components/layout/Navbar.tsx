@@ -1,8 +1,16 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import {
+    Menu,
+    Moon,
+    Sun,
+} from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import {
+    useEffect,
+    useState,
+} from "react";
+import { useTheme } from "next-themes";
 
 import MobileMenu from "@/components/layout/MobileMenu";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -50,12 +58,23 @@ const navigationLabels: Record<
 
 export default function Navbar() {
     const { locale, setLocale } = useLanguage();
+    const {
+        resolvedTheme,
+        setTheme,
+    } = useTheme();
 
     const [isMobileMenuOpen, setIsMobileMenuOpen] =
         useState(false);
 
     const [isScrolled, setIsScrolled] =
         useState(false);
+
+    const [isMounted, setIsMounted] =
+        useState(false);
+
+    useEffect(() => {
+        setIsMounted(true);
+    }, []);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -89,6 +108,17 @@ export default function Navbar() {
     const toggleLanguage = () => {
         setLocale(locale === "fr" ? "en" : "fr");
     };
+
+    const toggleTheme = () => {
+        setTheme(
+            resolvedTheme === "dark"
+                ? "light"
+                : "dark",
+        );
+    };
+
+    const isDarkTheme =
+        resolvedTheme === "dark";
 
     return (
         <>
@@ -147,13 +177,38 @@ export default function Navbar() {
                     <div className="flex shrink-0 items-center gap-2">
                         <button
                             type="button"
+                            onClick={toggleTheme}
+                            aria-label={
+                                isDarkTheme
+                                    ? locale === "fr"
+                                        ? "Passer au thème clair"
+                                        : "Switch to light theme"
+                                    : locale === "fr"
+                                        ? "Passer au thème sombre"
+                                        : "Switch to dark theme"
+                            }
+                            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border text-foreground transition hover:border-primary/40 hover:bg-primary/5 hover:text-primary sm:h-10 sm:w-10"
+                        >
+                            {isMounted ? (
+                                isDarkTheme ? (
+                                    <Sun className="h-4.5 w-4.5" />
+                                ) : (
+                                    <Moon className="h-4.5 w-4.5" />
+                                )
+                            ) : (
+                                <span className="h-4.5 w-4.5" />
+                            )}
+                        </button>
+
+                        <button
+                            type="button"
                             onClick={toggleLanguage}
                             aria-label={
                                 locale === "fr"
                                     ? "Passer le site en anglais"
                                     : "Switch website to French"
                             }
-                            className="flex h-9 min-w-9 items-center justify-center rounded-xl border border-border px-2.5 text-[11px] font-bold text-foreground transition hover:border-primary/40 hover:text-primary sm:h-10 sm:min-w-10 sm:px-3 sm:text-xs"
+                            className="flex h-9 min-w-9 items-center justify-center rounded-xl border border-border px-2.5 text-[11px] font-bold text-foreground transition hover:border-primary/40 hover:bg-primary/5 hover:text-primary sm:h-10 sm:min-w-10 sm:px-3 sm:text-xs"
                         >
                             {locale === "fr" ? "EN" : "FR"}
                         </button>
@@ -168,7 +223,7 @@ export default function Navbar() {
                             onClick={() =>
                                 setIsMobileMenuOpen(true)
                             }
-                            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border text-foreground transition hover:border-primary/40 hover:text-primary sm:h-10 sm:w-10 xl:hidden"
+                            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border text-foreground transition hover:border-primary/40 hover:bg-primary/5 hover:text-primary sm:h-10 sm:w-10 xl:hidden"
                         >
                             <Menu className="h-5 w-5" />
                         </button>

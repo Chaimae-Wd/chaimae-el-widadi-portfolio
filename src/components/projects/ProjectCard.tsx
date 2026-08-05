@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,23 +23,7 @@ export default function ProjectCard({
     const { locale } = useLanguage();
 
     return (
-        <motion.article
-            initial={{
-                opacity: 0,
-                y: 28,
-            }}
-            whileInView={{
-                opacity: 1,
-                y: 0,
-            }}
-            viewport={{
-                once: true,
-                amount: 0.2,
-            }}
-            transition={{
-                duration: 0.55,
-                delay: index * 0.07,
-            }}
+        <article
             className="premium-card group flex h-full min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-border bg-surface/60 backdrop-blur-xl transition duration-300 hover:border-primary/40 hover:shadow-2xl sm:rounded-[2rem]"
         >
             <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -114,6 +97,6 @@ export default function ProjectCard({
                     )}
                 </div>
             </div>
-        </motion.article>
+        </article>
     );
 }

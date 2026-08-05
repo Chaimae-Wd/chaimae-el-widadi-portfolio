@@ -27,7 +27,7 @@ export const fr = {
             "Data Engineering • Cloud • Big Data • Intelligence artificielle",
 
         description:
-            "Je conçois des systèmes d’information modernes et des plateformes de données capables de transformer des données complexes en solutions fiables, évolutives et utiles à la prise de décision.",
+            "Passionnée par le Data Engineering et les systèmes d’information, je conçois des plateformes de données modernes avec Spark, Kafka et Azure afin de transformer des données complexes en solutions fiables, évolutives et utiles à la prise de décision.",
 
         projectsButton: "Découvrir mes projets",
         resumeButton: "Télécharger mon CV",

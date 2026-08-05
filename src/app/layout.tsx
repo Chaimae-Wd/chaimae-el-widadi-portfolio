@@ -11,7 +11,7 @@ import AppProviders from "@/components/providers/AppProviders";
 import Navbar from "@/components/layout/Navbar";
 import { siteConfig } from "@/config/site";
 import JsonLd from "@/components/seo/JsonLd";
-import { GoogleAnalytics } from "@next/third-parties/google";
+// import { GoogleAnalytics } from "@next/third-parties/google";
 
 import "./globals.css";
 
@@ -221,7 +221,7 @@ export default function RootLayout({
           {children}
         </AppProviders>
 
-        <GoogleAnalytics gaId="G-JVZYY5PEH0" />
+        {/* <GoogleAnalytics gaId="G-JVZYY5PEH0" /> */}
       </body>
     </html>
   );

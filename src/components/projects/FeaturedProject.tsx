@@ -9,7 +9,6 @@ import {
     Layers3,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import { motion } from "framer-motion";
 
 import type { Project } from "@/data/projects";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -23,35 +22,35 @@ export default function FeaturedProject({
 }: FeaturedProjectProps) {
     const { locale } = useLanguage();
 
+    const hasValidGithub =
+        project.github?.startsWith("https://") ||
+        project.github?.startsWith("http://");
+
     return (
-        <motion.article
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.7 }}
-            className="premium-card group overflow-hidden rounded-[1.75rem] border border-primary/20 bg-surface/60 shadow-2xl backdrop-blur-xl sm:rounded-[2.25rem]"
-        >
-            <div className="grid grid-cols-1 xl:grid-cols-[1.15fr_0.85fr]">
-                <div className="relative min-h-[240px] overflow-hidden sm:min-h-[360px] lg:min-h-[460px] xl:min-h-[570px]">
+        <article className="overflow-hidden rounded-[2.25rem] border border-primary/20 bg-surface/60 shadow-2xl backdrop-blur-xl">
+            <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
+                {/* Image complète, sans découpage */}
+                <div className="relative flex min-h-[360px] items-center justify-center overflow-hidden bg-[#030712] p-3 sm:min-h-[440px] sm:p-5 lg:min-h-[620px]">
                     <Image
                         src={project.cover}
                         alt={project.title[locale]}
                         fill
                         priority
-                        className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
-                        sizes="(max-width:640px) 100vw, (max-width:1280px) 100vw, 60vw"
+                        className="object-contain"
+                        sizes="(max-width: 1024px) 100vw, 58vw"
                     />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent xl:bg-gradient-to-r xl:from-transparent xl:to-background/30" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent" />
 
-                    <div className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-md sm:left-5 sm:top-5">
+                    <div className="absolute left-5 top-5 rounded-full border border-white/15 bg-black/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-md">
                         {locale === "fr"
                             ? "Projet principal"
                             : "Featured project"}
                     </div>
                 </div>
 
-                <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10 xl:p-12">
+                {/* Informations du projet */}
+                <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
                     <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
                         <span className="flex items-center gap-2">
                             <CalendarDays className="h-4 w-4 text-primary" />
@@ -71,11 +70,11 @@ export default function FeaturedProject({
                         </span>
                     </div>
 
-                    <h3 className="mt-6 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl xl:text-5xl">
+                    <h3 className="mt-6 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
                         {project.title[locale]}
                     </h3>
 
-                    <p className="mt-4 text-base font-medium leading-7 text-foreground/80 sm:text-lg">
+                    <p className="mt-4 text-lg font-medium text-foreground/80">
                         {project.subtitle[locale]}
                     </p>
 
@@ -94,10 +93,10 @@ export default function FeaturedProject({
                         ))}
                     </div>
 
-                    <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <div className="mt-9 flex flex-wrap gap-3">
                         <Link
                             href={`/projects/${project.slug}`}
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90 sm:w-auto"
+                            className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:opacity-90"
                         >
                             {locale === "fr"
                                 ? "Voir l’étude de cas"
@@ -106,12 +105,12 @@ export default function FeaturedProject({
                             <ArrowUpRight className="h-4 w-4" />
                         </Link>
 
-                        {project.github && (
+                        {hasValidGithub && (
                             <a
                                 href={project.github}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border px-5 py-3 text-sm font-semibold text-foreground transition hover:border-primary/40 hover:text-primary sm:w-auto"
+                                className="inline-flex items-center gap-2 rounded-xl border border-border px-5 py-3 text-sm font-semibold text-foreground transition hover:border-primary/40 hover:text-primary"
                             >
                                 <FaGithub className="h-4 w-4" />
                                 GitHub
@@ -120,6 +119,6 @@ export default function FeaturedProject({
                     </div>
                 </div>
             </div>
-        </motion.article>
+        </article>
     );
 }

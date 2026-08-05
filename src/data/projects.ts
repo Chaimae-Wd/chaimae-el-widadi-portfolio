@@ -82,7 +82,7 @@ export const projects: Project[] = [
         ],
 
         cover: "/projects/lakehouse/cover.png",
-        github: "LIEN_DIRECT_DU_DEPOT_LAKEHOUSE",
+        github: "https://github.com/Chaimae-Wd/lakehouse-azure-industrial",
     },
 
     {
@@ -204,78 +204,6 @@ export const projects: Project[] = [
         github: "https://github.com/Chaimae-Wd",
     },
 
-    {
-        slug: "image-processing-studio",
-        category: "artificial-intelligence",
-        year: "2025",
-
-        title: {
-            fr: "Studio de traitement d’images",
-            en: "Image Processing Studio",
-        },
-
-        subtitle: {
-            fr: "Application d’exploration des techniques fondamentales de vision",
-            en: "Application for exploring fundamental computer vision techniques",
-        },
-
-        description: {
-            fr: "Développement d’une application permettant d’appliquer des traitements sur des images : amélioration, filtrage, transformation, segmentation et visualisation des résultats.",
-            en: "Development of an application for applying image enhancement, filtering, transformation, segmentation and result visualization techniques.",
-        },
-
-        technologies: ["Python", "OpenCV", "NumPy", "Matplotlib"],
-
-        skills: [
-            "Image Processing",
-            "Computer Vision",
-            "Numerical Computing",
-            "Data Visualization",
-            "Algorithm Implementation",
-        ],
-
-        cover: "/projects/image-processing/cover.png",
-        github: "https://github.com/Chaimae-Wd",
-    },
-
-    {
-        slug: "hospital-information-system",
-        category: "software-engineering",
-        year: "2025",
-
-        title: {
-            fr: "Système d’information hospitalier",
-            en: "Hospital Information Management System",
-        },
-
-        subtitle: {
-            fr: "Application de gestion hospitalière développée en langage C",
-            en: "Hospital management application developed in C",
-        },
-
-        description: {
-            fr: "Développement d’une application structurée permettant de gérer les patients, le personnel médical et les informations de soins à travers des structures de données adaptées.",
-            en: "Development of a structured application for managing patients, medical staff and healthcare information using appropriate data structures.",
-        },
-
-        technologies: [
-            "C",
-            "Data Structures",
-            "File Management",
-            "Procedural Programming",
-        ],
-
-        skills: [
-            "Algorithm Design",
-            "Memory Management",
-            "Data Structures",
-            "Modular Programming",
-            "Problem Solving",
-        ],
-
-        cover: "/projects/hospital/cover.png",
-        github: "https://github.com/Chaimae-Wd",
-    },
 ];
 
 export function getProjectBySlug(slug: string) {

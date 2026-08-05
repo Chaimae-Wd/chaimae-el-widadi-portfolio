@@ -27,7 +27,7 @@ export const en = {
             "Data Engineering • Cloud • Big Data • Artificial Intelligence",
 
         description:
-            "I design modern information systems and data platforms that transform complex data into reliable, scalable and decision-ready solutions.",
+            "Passionate about Data Engineering and Information Systems, I design modern data platforms with Spark, Kafka and Azure to transform complex data into reliable, scalable and decision-ready solutions.",
 
         projectsButton: "Explore my projects",
         resumeButton: "Download my resume",
