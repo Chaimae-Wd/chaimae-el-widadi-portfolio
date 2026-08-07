@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 
 import Container from "@/components/common/Container";
@@ -15,6 +14,7 @@ import { projects } from "@/data/projects";
 
 export default function Projects() {
     const { locale } = useLanguage();
+
     const [activeFilter, setActiveFilter] =
         useState<ProjectFilter>("all");
 
@@ -32,7 +32,8 @@ export default function Projects() {
         }
 
         return otherProjects.filter(
-            (project) => project.category === activeFilter,
+            (project) =>
+                project.category === activeFilter,
         );
     }, [activeFilter, otherProjects]);
 
@@ -67,7 +68,9 @@ export default function Projects() {
 
                 {featuredProject && (
                     <div className="mt-14">
-                        <FeaturedProject project={featuredProject} />
+                        <FeaturedProject
+                            project={featuredProject}
+                        />
                     </div>
                 )}
 
@@ -93,37 +96,29 @@ export default function Projects() {
                     />
                 </div>
 
-                <motion.div
-                    layout
-                    className="mt-8 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2"
-                >
-                    <AnimatePresence mode="popLayout">
-                        {filteredProjects.map((project, index) => (
-                            <motion.div
-                                layout
-                                key={project.slug}
-                            >
+                <div className="mt-8 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
+                    {filteredProjects.map(
+                        (project, index) => (
+                            <div key={project.slug}>
                                 <ProjectCard
                                     project={project}
                                     index={index}
                                 />
-                            </motion.div>
-                        ))}
-                    </AnimatePresence>
-                </motion.div>
+                            </div>
+                        ),
+                    )}
+                </div>
 
-                {
-                    filteredProjects.length === 0 && (
-                        <div className="mt-10 rounded-3xl border border-dashed border-border p-10 text-center">
-                            <p className="text-muted-foreground">
-                                {locale === "fr"
-                                    ? "Aucun projet disponible dans cette catégorie."
-                                    : "No project is available in this category."}
-                            </p>
-                        </div>
-                    )
-                }
-            </Container >
-        </section >
+                {filteredProjects.length === 0 && (
+                    <div className="mt-10 rounded-3xl border border-dashed border-border p-10 text-center">
+                        <p className="text-muted-foreground">
+                            {locale === "fr"
+                                ? "Aucun projet disponible dans cette catégorie."
+                                : "No project is available in this category."}
+                        </p>
+                    </div>
+                )}
+            </Container>
+        </section>
     );
 }
