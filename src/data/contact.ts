@@ -23,7 +23,7 @@ export const contactInformation = {
 export const contactSocials: ContactSocial[] = [
     {
         name: "LinkedIn",
-        href: "https://www.linkedin.com/in/chaimae-el-widadi",
+        href: "https://www.linkedin.com/in/chaimae-el-widadi-ab8b01309?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
         username: "chaimae-el-widadi",
     },
     {
